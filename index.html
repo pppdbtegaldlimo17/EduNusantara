@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal Pendidikan - Berita Pendidikan Terlengkap & Terkini</title>
+  <style>
+    :root {
+      --primary: #0066cc;
+      --primary-dark: #0052a3;
+      --secondary: #cc0000;
+      --accent: #00aa00;
+      --warning: #ff9900;
+      --dark: #1a1a1a;
+      --gray: #666;
+      --light-gray: #f5f5f5;
+      --border: #ddd;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Arial', sans-serif;
+    }
+    
+    body {
+      background: #fff;
+      color: var(--dark);
+      line-height: 1.5;
+    }
+    
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+    
+    /* Top Bar */
+    .top-bar {
+      background: var(--dark);
+      color: #fff;
+      padding: 0.5rem 0;
+      font-size: 0.85rem;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+    
+    .top-bar-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .top-date {
+      color: #ccc;
+    }
+    
+    .top-links a {
+      margin-left: 1rem;
+      color: #ccc;
+      transition: 0.3s;
+    }
+    
+    .top-links a:hover {
+      color: #fff;
+    }
+    
+    /* Header */
+    header {
+      background: #fff;
+      border-bottom: 3px solid var(--primary);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    
+    .header-main {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+    }
+    
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    
+    .logo-icon {
+      width: 50px;
+      height: 50px;
+      background: var(--primary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: bold;
+      font-size: 1.5rem;
+    }
+    
+    .logo-text h1 {
+      color: var(--primary);
+      font-size: 1.8rem;
+      line-height: 1.2;
+    }
+    
+    .logo-text span {
+      color: var(--gray);
+      font-size: 0.85rem;
+    }
+    
+    .header-search {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+    
+    .search-box {
+      display: flex;
+      border: 2px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    
+    .search-box input {
+      border: none;
+      padding: 0.5rem 1rem;
+      width: 250px;
+      outline: none;
+    }
+    
+    .search-box button {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 0.5rem 1rem;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    
+    .search-box button:hover {
+      background: var(--primary-dark);
+    }
+    
+    /* Navigation */
+    nav {
+      background: var(--primary);
+    }
+    
+    .nav-menu {
+      display: flex;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+    
+    .nav-menu li a {
+      display: block;
+      color: #fff;
+      padding: 1rem 1.2rem;
+      font-weight: 600;
+      transition: 0.3s;
+      border-right: 1px solid rgba(255,255,255,0.1);
+    }
+    
+    .nav-menu li a:hover {
+      background: var(--primary-dark);
+    }
+    
+    .nav-menu li.active a {
+      background: var(--secondary);
+    }
+    
+    /* Breaking News */
+    .breaking-news {
+      background: var(--secondary);
+      color: #fff;
+      padding: 0.8rem 0;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    
+    .breaking-label {
+      background: #fff;
+      color: var(--secondary);
+      padding: 0.3rem 0.8rem;
+      font-weight: bold;
+      border-radius: 4px;
+      white-space: nowrap;
+      animation: pulse 2s infinite;
+    }
+    
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.7; }
+    }
+    
+    .breaking-content {
+      flex: 1;
+      overflow: hidden;
+    }
+    
+    .breaking-text {
+      white-space: nowrap;
+      overflow: hidden;
+      animation: marquee 20s linear infinite;
+    }
+    
+    @keyframes marquee {
+      0% { transform: translateX(100%); }
+      100% { transform: translateX(-100%); }
+    }
+    
+    /* Main Layout */
+    .main-layout {
+      display: grid;
+      grid-template-columns: 1fr 350px;
+      gap: 2rem;
+      padding: 2rem 0;
+    }
+    
+    /* Hero Section */
+    .hero-news {
+      grid-column: 1 / -1;
+      margin-bottom: 2rem;
+    }
+    
+    .hero-card {
+      position: relative;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      border-radius: 8px;
+      overflow: hidden;
+      color: #fff;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 400px;
+    }
+    
+    .hero-content {
+      padding: 3rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    
+    .hero-category {
+      display: inline-block;
+      background: var(--secondary);
+      padding: 0.3rem 0.8rem;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      font-weight: bold;
+      margin-bottom: 1rem;
+      width: fit-content;
+    }
+    
+    .hero-title {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      line-height: 1.3;
+    }
+    
+    .hero-excerpt {
+      font-size: 1.1rem;
+      margin-bottom: 1.5rem;
+      opacity: 0.9;
+    }
+    
+    .hero-meta {
+      display: flex;
+      gap: 1.5rem;
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+    
+    .hero-image {
+      background: url('https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=800') center/cover;
+      position: relative;
+    }
+    
+    .hero-image::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.3) 100%);
+    }
+    
+    /* News Grid */
+    .section-title {
+      font-size: 1.5rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 3px solid var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+    
+    .news-card {
+      background: #fff;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      transition: 0.3s;
+      cursor: pointer;
+    }
+    
+    .news-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+    }
+    
+    .news-thumbnail {
+      position: relative;
+      height: 200px;
+      overflow: hidden;
+    }
+    
+    .news-thumbnail img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: 0.3s;
+    }
+    
+    .news-card:hover .news-thumbnail img {
+      transform: scale(1.05);
+    }
+    
+    .news-badge {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      padding: 0.3rem 0.8rem;
+      border-radius: 4px;
+      color: #fff;
+      font-weight: bold;
+      font-size: 0.85rem;
+    }
+    
+    .badge-paud { background: #ff6b6b; }
+    .badge-sd { background: #4ecdc4; }
+    .badge-smp { background: #45b7d1; }
+    .badge-sma { background: #96ceb4; }
+    .badge-smk { background: #ffeaa7; color: #333; }
+    .badge-umum { background: var(--primary); }
+    
+    .news-body {
+      padding: 1.2rem;
+    }
+    
+    .news-title {
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+      line-height: 1.4;
+      color: var(--dark);
+    }
+    
+    .news-card:hover .news-title {
+      color: var(--primary);
+    }
+    
+    .news-excerpt {
+      color: var(--gray);
+      font-size: 0.95rem;
+      margin-bottom: 0.8rem;
+      line-height: 1.5;
+    }
+    
+    .news-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      color: var(--gray);
+    }
+    
+    /* Sidebar */
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+    
+    .sidebar-widget {
+      background: var(--light-gray);
+      border-radius: 8px;
+      padding: 1.5rem;
+    }
+    
+    .widget-title {
+      font-size: 1.2rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--primary);
+    }
+    
+    .trending-list {
+      list-style: none;
+    }
+    
+    .trending-item {
+      padding: 0.8rem 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      transition: 0.3s;
+    }
+    
+    .trending-item:hover {
+      padding-left: 5px;
+      color: var(--primary);
+    }
+    
+    .trending-item:last-child {
+      border-bottom: none;
+    }
+    
+    .trending-number {
+      background: var(--primary);
+      color: #fff;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      flex-shrink: 0;
+    }
+    
+    .trending-content h4 {
+      font-size: 0.95rem;
+      line-height: 1.4;
+      margin-bottom: 0.2rem;
+    }
+    
+    .trending-meta {
+      font-size: 0.8rem;
+      color: var(--gray);
+    }
+    
+    /* Calendar */
+    .calendar-widget {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem;
+    }
+    
+    .calendar-header {
+      text-align: center;
+      font-weight: bold;
+      margin-bottom: 1rem;
+      color: var(--primary);
+    }
+    
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 0.3rem;
+      text-align: center;
+      font-size: 0.85rem;
+    }
+    
+    .calendar-day {
+      padding: 0.5rem;
+      border-radius: 4px;
+      font-weight: 600;
+      color: var(--gray);
+    }
+    
+    .calendar-date {
+      padding: 0.5rem;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    
+    .calendar-date:hover {
+      background: var(--light-gray);
+    }
+    
+    .calendar-date.active {
+      background: var(--primary);
+      color: #fff;
+    }
+    
+    .calendar-date.event {
+      background: #ffeaa7;
+      font-weight: bold;
+    }
+    
+    /* Category Section */
+    .category-section {
+      margin-bottom: 3rem;
+    }
+    
+    .category-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+    
+    .category-title {
+      font-size: 1.5rem;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    
+    .view-all {
+      color: var(--primary);
+      font-weight: 600;
+      transition: 0.3s;
+    }
+    
+    .view-all:hover {
+      color: var(--secondary);
+    }
+    
+    /* Footer */
+    footer {
+      background: var(--dark);
+      color: #fff;
+      padding: 3rem 0 1rem;
+      margin-top: 3rem;
+    }
+    
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+    
+    .footer-col h3 {
+      margin-bottom: 1rem;
+      color: var(--primary);
+    }
+    
+    .footer-col ul {
+      list-style: none;
+    }
+    
+    .footer-col ul li {
+      margin-bottom: 0.5rem;
+    }
+    
+    .footer-col a {
+      color: #ccc;
+      transition: 0.3s;
+    }
+    
+    .footer-col a:hover {
+      color: #fff;
+      padding-left: 5px;
+    }
+    
+    .footer-bottom {
+      border-top: 1px solid #333;
+      padding-top: 1.5rem;
+      text-align: center;
+      color: #999;
+      font-size: 0.9rem;
+    }
+    
+    .social-links {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    
+    .social-links a {
+      width: 40px;
+      height: 40px;
+      background: var(--primary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.3s;
+    }
+    
+    .social-links a:hover {
+      background: var(--secondary);
+      transform: translateY(-3px);
+    }
+    
+    /* Responsive */
+    @media (max-width: 968px) {
+      .main-layout {
+        grid-template-columns: 1fr;
+      }
+      
+      .sidebar {
+        order: 2;
+      }
+      
+      .hero-card {
+        grid-template-columns: 1fr;
+      }
+      
+      .hero-image {
+        min-height: 250px;
+      }
+      
+      .news-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    
+    @media (max-width: 640px) {
+      .nav-menu {
+        display: none;
+      }
+      
+      .hero-title {
+        font-size: 1.5rem;
+      }
+      
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .search-box input {
+        width: 150px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <div class="container">
+      <div class="top-bar-content">
+        <div class="top-date">📅 Minggu, 24 Mei 2026</div>
+        <div class="top-links">
+          <a href="#">Tentang Kami</a>
+          <a href="#">Redaksi</a>
+          <a href="#">Pedoman Media Siber</a>
+          <a href="#">Kontak</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="container">
+      <div class="header-main">
+        <div class="logo">
+          <div class="logo-icon">P</div>
+          <div class="logo-text">
+            <h1>Portal Pendidikan</h1>
+            <span>Berita Pendidikan Terlengkap & Terpercaya</span>
+          </div>
+        </div>
+        <div class="header-search">
+          <div class="search-box">
+            <input type="text" placeholder="Cari berita pendidikan...">
+            <button>🔍</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Navigation -->
+    <nav>
+      <div class="container">
+        <ul class="nav-menu">
+          <li class="active"><a href="#">Beranda</a></li>
+          <li><a href="#">PAUD</a></li>
+          <li><a href="#">SD</a></li>
+          <li><a href="#">SMP</a></li>
+          <li><a href="#">SMA</a></li>
+          <li><a href="#">SMK</a></li>
+          <li><a href="#">Perguruan Tinggi</a></li>
+          <li><a href="#">Guru & Pengajar</a></li>
+          <li><a href="#">Kebijakan</a></li>
+          <li><a href="#">Prestasi</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Breaking News -->
+  <div class="breaking-news">
+    <div class="container" style="display: flex; align-items: center; width: 100%;">
+      <span class="breaking-label">BREAKING NEWS</span>
+      <div class="breaking-content">
+        <div class="breaking-text">
+          📢 PPDB 2026/2027 Resmi Dibuka! Pendaftaran Peserta Didik Baru untuk Tahun Ajaran 2026/2027 telah dibuka. Segera daftarkan putra-putri Anda! • 
+          🏆 Siswa Indonesia Raih Medali Emas Olimpiade Matematika Internasional • 
+          📚 Kemendikbud Luncurkan Kurikulum Merdeka Belajar Terbaru •
+          🎓 Beasiswa LPDP 2026 Dibuka, Kuota 5000 Mahasiswa
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="container">
+    <div class="main-layout">
+      
+      <!-- Hero News -->
+      <div class="hero-news">
+        <div class="hero-card">
+          <div class="hero-content">
+            <span class="hero-category">UTAMA</span>
+            <h2 class="hero-title">UNBK 2024: Hasil Ujian Nasional Diumumkan Hari Ini</h2>
+            <p class="hero-excerpt">
+              Lebih dari 8 juta siswa SD, SMP, SMA, dan SMK di seluruh Indonesia menunggu hasil ujian nasional berbasis komputer. Kelulusan ditentukan oleh sekolah masing-masing.
+            </p>
+            <div class="hero-meta">
+              <span>⏰ 24 Mei 2026, 08:30 WIB</span>
+              <span>✍️ Redaksi Portal Pendidikan</span>
+              <span>👁️ 12,450 views</span>
+            </div>
+          </div>
+          <div class="hero-image"></div>
+        </div>
+      </div>
+
+      <!-- Latest News Section -->
+      <div style="grid-column: 1 / -1;">
+        <h2 class="section-title">📰 Berita Terbaru</h2>
+        <div class="news-grid">
+          
+          <article class="news-card">
+            <div class="news-thumbnail">
+              <img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=400" alt="PAUD">
+              <span class="news-badge badge-paud">PAUD</span>
+            </div>
+            <div class="news-body">
+              <h3 class="news-title">Pemerintah Subsidi SPP PAUD untuk Keluarga Prasejahtera</h3>
+              <p class="news-excerpt">Program bantuan biaya pendidikan anak usia dini diluncurkan untuk meningkatkan akses pendidikan berkualitas.</p>
+              <div class="news-meta">
+                <span>2 jam yang lalu</span>
+                <span>👁️ 1,234</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="news-card">
+            <div class="news-thumbnail">
+              <img src="https://images.unsplash.com/photo-1427504740703-450455644f71?w=400" alt="SD">
+              <span class="news-badge badge-sd">SD</span>
+            </div>
+            <div class="news-body">
+              <h3 class="news-title">Festival Literasi SD Se-Jakarta Digelar Meriah</h3>
+              <p class="news-excerpt">Ratusan siswa SD berpartisipasi dalam lomba baca puisi, cerita pendek, dan debat bahasa Indonesia.</p>
+              <div class="news-meta">
+                <span>3 jam yang lalu</span>
+                <span>👁️ 892</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="news-card">
+            <div class="news-thumbnail">
+              <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=400" alt="SMP">
+              <span class="news-badge badge-smp">SMP</span>
+            </div>
+            <div class="news-body">
+              <h3 class="news-title">Borr obatis leniatem Mennomaninos</h3>
+              <p class="news-excerpt">Program pertukaran pelajar SMP Indonesia-Malaysia sukses tingkatkan kemampuan bahasa Inggris siswa.</p>
+              <div class="news-meta">
+                <span>5 jam yang lalu</span>
+                <span>👁️ 2,156</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="news-card">
+            <div class="news-thumbnail">
+              <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=400" alt="SMK">
+              <span class="news-badge badge-smk">SMK</span>
+            </div>
+            <div class="news-body">
+              <h3 class="news-title">SMK Buka Program Kelas Industri Bersama 50 Perusahaan</h3>
+              <p class="news-excerpt">Kerjasama dengan dunia industri untuk meningkatkan kompetensi dan penyerapan lulusan SMK.</p>
+              <div class="news-meta">
+                <span>6 jam yang lalu</span>
+                <span>👁️ 3,421</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="news-card">
+            <div class="news-thumbnail">
+              <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=400" alt="PAUD">
+              <span class="news-badge badge-paud">PAUD</span>
+            </div>
+            <div class="news-body">
+              <h3 class="news-title">Fhork Sutonoigh im Vumattumnanoi</h3>
+              <p class="news-excerpt">Pelatihan guru PAUD tentang metode pembelajaran berbasis bermain dan kreativitas anak.</p>
+              <div class="news-meta">
+                <span>8 jam yang lalu</span>
+                <span>👁️ 756</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="news-card">
+            <div class="news-thumbnail">
+              <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=400" alt="SMP">
+              <span class="news-badge badge-smp">SMP</span>
+            </div>
+            <div class="news-body">
+              <h3 class="news-title">Haduhen Buypicscit Diumumun arcSopiesnr</h3>
+              <p class="news-excerpt">Olimpiade Sains Nasional SMP akan dilaksanakan bulan depan dengan protokol kesehatan ketat.</p>
+              <div class="news-meta">
+                <span>10 jam yang lalu</span>
+                <span>👁️ 1,890</span>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        
+        <!-- Trending News -->
+        <div class="sidebar-widget">
+          <h3 class="widget-title">🔥 Berita Trending</h3>
+          <ul class="trending-list">
+            <li class="trending-item">
+              <span class="trending-number">1</span>
+              <div class="trending-content">
+                <h4>Kebijakan Merdeka Belajar Tahap 3 Resmi Diumumkan</h4>
+                <div class="trending-meta">2 jam lalu • 15K views</div>
+              </div>
+            </li>
+            <li class="trending-item">
+              <span class="trending-number">2</span>
+              <div class="trending-content">
+                <h4>Daftar Sekolah Terbaik 2026 Versi Kemendikbud</h4>
+                <div class="trending-meta">4 jam lalu • 12K views</div>
+              </div>
+            </li>
+            <li class="trending-item">
+              <span class="trending-number">3</span>
+              <div class="trending-content">
+                <h4>Raih Emas di Olimpiade Sains Internasional</h4>
+                <div class="trending-meta">5 jam lalu • 10K views</div>
+              </div>
+            </li>
+            <li class="trending-item">
+              <span class="trending-number">4</span>
+              <div class="trending-content">
+                <h4>Siswa Teladan Terima Beasiswa Rp 100 Juta</h4>
+                <div class="trending-meta">6 jam lalu • 8K views</div>
+              </div>
+            </li>
+            <li class="trending-item">
+              <span class="trending-number">5</span>
+              <div class="trending-content">
+                <h4>Guru Honorer Dapat Cuan dari Program Ini</h4>
+                <div class="trending-meta">8 jam lalu • 7K views</div>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Calendar -->
+        <div class="calendar-widget">
+          <div class="calendar-header">Mei 2026</div>
+          <div class="calendar-grid">
+            <div class="calendar-day">M</div>
+            <div class="calendar-day">S</div>
+            <div class="calendar-day">S</div>
+            <div class="calendar-day">R</div>
+            <div class="calendar-day">K</div>
+            <div class="calendar-day">J</div>
+            <div class="calendar-day">S</div>
+            
+            <div class="calendar-date"></div>
+            <div class="calendar-date"></div>
+            <div class="calendar-date"></div>
+            <div class="calendar-date"></div>
+            <div class="calendar-date"></div>
+            <div class="calendar-date"></div>
+            <div class="calendar-date">1</div>
+            
+            <div class="calendar-date">2</div>
+            <div class="calendar-date">3</div>
+            <div class="calendar-date">4</div>
+            <div class="calendar-date">5</div>
+            <div class="calendar-date event">6</div>
+            <div class="calendar-date">7</div>
+            <div class="calendar-date">8</div>
+            
+            <div class="calendar-date">9</div>
+            <div class="calendar-date">10</div>
+            <div class="calendar-date">11</div>
+            <div class="calendar-date">12</div>
+            <div class="calendar-date">13</div>
+            <div class="calendar-date">14</div>
+            <div class="calendar-date event">15</div>
+            
+            <div class="calendar-date">16</div>
+            <div class="calendar-date">17</div>
+            <div class="calendar-date">18</div>
+            <div class="calendar-date">19</div>
+            <div class="calendar-date">20</div>
+            <div class="calendar-date">21</div>
+            <div class="calendar-date">22</div>
+            
+            <div class="calendar-date">23</div>
+            <div class="calendar-date active">24</div>
+            <div class="calendar-date">25</div>
+            <div class="calendar-date">26</div>
+            <div class="calendar-date">27</div>
+            <div class="calendar-date">28</div>
+            <div class="calendar-date">29</div>
+            
+            <div class="calendar-date">30</div>
+            <div class="calendar-date">31</div>
+            <div class="calendar-date"></div>
+            <div class="calendar-date"></div>
+            <div class="calendar-date"></div>
+            <div class="calendar-date"></div>
+            <div class="calendar-date"></div>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="sidebar-widget">
+          <h3 class="widget-title">🔗 Tautan Cepat</h3>
+          <ul class="trending-list">
+            <li class="trending-item" style="cursor: pointer;">
+              <div class="trending-content">
+                <h4>📝 PPDB Online 2026</h4>
+              </div>
+            </li>
+            <li class="trending-item" style="cursor: pointer;">
+              <div class="trending-content">
+                <h4>📊 Hasil Ujian Nasional</h4>
+              </div>
+            </li>
+            <li class="trending-item" style="cursor: pointer;">
+              <div class="trending-content">
+                <h4>🎓 Info Beasiswa</h4>
+              </div>
+            </li>
+            <li class="trending-item" style="cursor: pointer;">
+              <div class="trending-content">
+                <h4>📚 E-Learning Platform</h4>
+              </div>
+            </li>
+            <li class="trending-item" style="cursor: pointer;">
+              <div class="trending-content">
+                <h4>👨‍🏫 Sertifikasi Guru</h4>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+      </aside>
+
+    </div>
+  </div>
+
+  <!-- Category Sections -->
+  <div class="container">
+    
+    <div class="category-section">
+      <div class="category-header">
+        <h2 class="category-title">🎓 SMA/SMK</h2>
+        <a href="#" class="view-all">Lihat Semua →</a>
+      </div>
+      <div class="news-grid">
+        
+        <article class="news-card">
+          <div class="news-thumbnail">
+            <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=400" alt="SMA">
+            <span class="news-badge badge-sma">SMA</span>
+          </div>
+          <div class="news-body">
+            <h3 class="news-title">Cubcaie Jerdenngan Tiuoak 2024</h3>
+            <p class="news-excerpt">Persiapan menghadapi ujian masuk perguruan tinggi negeri dengan program bimbingan intensif.</p>
+            <div class="news-meta">
+              <span>12 jam yang lalu</span>
+              <span>👁️ 4,567</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="news-card">
+          <div class="news-thumbnail">
+            <img src="https://images.unsplash.com/photo-1564981797816-1043664bf78d?w=400" alt="SMK">
+            <span class="news-badge badge-smk">SMK</span>
+          </div>
+          <div class="news-body">
+            <h3 class="news-title">Hosital lea frpns Habouti Cook</h3>
+            <p class="news-excerpt">Siswa SMK jurusan kuliner berhasil menciptakan inovasi makanan tradisional modern.</p>
+            <div class="news-meta">
+              <span>1 hari yang lalu</span>
+              <span>👁️ 3,210</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="news-card">
+          <div class="news-thumbnail">
+            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=400" alt="SMA">
+            <span class="news-badge badge-sma">SMA</span>
+          </div>
+          <div class="news-body">
+            <h3 class="news-title">Belmum Uimahmmad Terbasicol</h3>
+            <p class="news-excerpt">Program pertukaran pelajar internasional membuka kesempatan studi di luar negeri.</p>
+            <div class="news-meta">
+              <span>1 hari yang lalu</span>
+              <span>👁️ 2,890</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="news-card">
+          <div class="news-thumbnail">
+            <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=400" alt="SMK">
+            <span class="news-badge badge-smk">SMK</span>
+          </div>
+          <div class="news-body">
+            <h3 class="news-title">Lulusan SMK Diserap Industri 95%</h3>
+            <p class="news-excerpt">Tingkat penyerapan lulusan SMK di dunia kerja mencapai 95 persen pada tahun 2026.</p>
+            <div class="news-meta">
+              <span>2 hari yang lalu</span>
+              <span>👁️ 5,432</span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        
+        <div class="footer-col">
+          <h3>Tentang Kami</h3>
+          <p style="color: #ccc; line-height: 1.6; margin-bottom: 1rem;">
+            Portal Pendidikan adalah media informasi terpercaya yang menyajikan berita terkini seputar dunia pendidikan Indonesia dari PAUD hingga Perguruan Tinggi.
+          </p>
+          <div class="social-links">
+            <a href="#">f</a>
+            <a href="#">t</a>
+            <a href="#">in</a>
+            <a href="#">ig</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h3>Kategori</h3>
+          <ul>
+            <li><a href="#">PAUD/TK</a></li>
+            <li><a href="#">Sekolah Dasar (SD)</a></li>
+            <li><a href="#">Sekolah Menengah Pertama (SMP)</a></li>
+            <li><a href="#">Sekolah Menengah Atas (SMA)</a></li>
+            <li><a href="#">Sekolah Menengah Kejuruan (SMK)</a></li>
+            <li><a href="#">Perguruan Tinggi</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Informasi</h3>
+          <ul>
+            <li><a href="#">PPDB 2026</a></li>
+            <li><a href="#">Beasiswa</a></li>
+            <li><a href="#">Ujian Nasional</a></li>
+            <li><a href="#">Kurikulum Merdeka</a></li>
+            <li><a href="#">Sertifikasi Guru</a></li>
+            <li><a href="#">Lowongan Kerja</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Kontak</h3>
+          <ul>
+            <li>📍 Jl. Pendidikan No. 123, Jakarta</li>
+            <li>📞 (021) 555-0123</li>
+            <li>📧 redaksi@portaldiknas.id</li>
+            <li>🕐 Senin-Jumat: 08.00-17.00 WIB</li>
+          </ul>
+        </div>
+
+      </div>
+      
+      <div class="footer-bottom">
+        <p>&copy; 2026 Portal Pendidikan. Hak Cipta Dilindungi | <a href="#" style="color: #999;">Kebijakan Privasi</a> | <a href="#" style="color: #999;">Syarat & Ketentuan</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Simple interactivity
+    document.addEventListener('DOMContentLoaded', function() {
+      // Search functionality
+      const searchInput = document.querySelector('.search-box input');
+      const searchButton = document.querySelector('.search-box button');
+      
+      searchButton.addEventListener('click', function() {
+        if(searchInput.value.trim()) {
+          alert('Mencari: ' + searchInput.value);
+        }
+      });
+      
+      searchInput.addEventListener('keypress', function(e) {
+        if(e.key === 'Enter' && this.value.trim()) {
+          alert('Mencari: ' + this.value);
+        }
+      });
+      
+      // News card click
+      const newsCards = document.querySelectorAll('.news-card');
+      newsCards.forEach(card => {
+        card.addEventListener('click', function() {
+          const title = this.querySelector('.news-title').textContent;
+          alert('Membuka berita: ' + title);
+        });
+      });
+      
+      // Trending item click
+      const trendingItems = document.querySelectorAll('.trending-item');
+      trendingItems.forEach(item => {
+        item.addEventListener('click', function() {
+          const title = this.querySelector('h4').textContent;
+          alert('Membuka berita trending: ' + title);
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>
